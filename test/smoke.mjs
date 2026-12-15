@@ -29,6 +29,23 @@ try {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), EXPECTED_TOOLS);
 
+  // 工具定义质量的**棘轮**：达到的水位不往回跳。
+  //
+  // 为什么不交给 `tdqs lint`：它把「缺 outputSchema」归为 note 级，而 `--fail-on`
+  // 最低只到 warning——2026-12-15 实测：故意删掉一个工具的 outputSchema，lint 仍然
+  // exit 0。所以 CI 里的 tdqs 门禁守的是通用退化（描述缺失、参数无说明），
+  // 我们自己这一水位得自己断言。
+  for (const tool of tools) {
+    assert.ok(tool.title, `${tool.name} 缺 title`);
+    assert.ok(tool.outputSchema, `${tool.name} 缺 outputSchema`);
+    assert.ok(tool.annotations?.readOnlyHint, `${tool.name} 缺 readOnlyHint`);
+    const props = tool.inputSchema?.properties ?? {};
+    const undocumented = Object.entries(props)
+      .filter(([, value]) => !value.description)
+      .map(([key]) => key);
+    assert.deepEqual(undocumented, [], `${tool.name} 的参数缺描述：${undocumented.join(",")}`);
+  }
+
   // README 的工具表必须与实际注册的工具逐个对得上：文档少一个工具，用户就用不到它；
   // 多一个就是对外承诺了不存在的能力。
   const readme = fs.readFileSync(new URL("../README.md", import.meta.url), "utf-8");

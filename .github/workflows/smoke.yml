@@ -16,3 +16,16 @@ jobs:
           node-version: "22"
       - run: npm install --omit=dev
       - run: node test/smoke.mjs
+      # 工具定义质量的确定性闸（TDQS lint）：查参数描述覆盖率、输出 schema、
+      # 行为注解、退化定义。**不需要模型、不花钱、几秒钟**，所以每次 push 都跑。
+      #
+      # 为什么值得挂进 CI：Glama 的总评级里「tool definitions」是独立且权重最高的
+      # 一项（2026-12-15 实测：context7 只有 2 个工具、firecrawl 的 maintenance 仅 B，
+      # 但凭 tool definitions A 拿到总评 A）。它靠的是能被机器查的东西——
+      # 漏掉一个工具的 outputSchema 不会让任何测试变红，却会实打实掉一档。
+      #
+      # --fail-on warning：note 不拦（它们是建议），error 与 warning 拦。
+      # 完整评分（六维度打分）要模型端点，不进 CI；本地跑：
+      #   npx mcp-tdqs score --command "node ./index.js" --base-url ... --model ...
+      - name: Tool definition quality gate
+        run: npx --yes mcp-tdqs@latest lint --command "node ./index.js" --format text --fail-on warning

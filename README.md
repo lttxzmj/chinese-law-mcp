@@ -46,6 +46,30 @@ MCP server for Chinese statutes: search 1500+ Chinese statutes, judicial interpr
 空白参数、歧义法名、缺失条文和取数失败会通过 MCP `isError` 标识；搜索无命中是正常空结果。
 条号使用正整数，暂不支持“之一”等附加条号。目录可能包含已公布尚未生效的文本，效力状态以条文返回的全文元数据为准。
 
+### 给调用方的结构化输出
+
+八个工具都声明了 `outputSchema` 并返回 `structuredContent`，字段逐个带说明，
+不用从文本里正则抠。几个值得知道的字段：
+
+- `get_article` 返回 `amended_by` / `amended_on`：该条若已按已施行的修正案合并过正文，
+  这两个字段给出来源修正案的法规 id 与施行日，可逐条溯源（例如刑法第 390 条
+  → `xza-248a97da52`，2024-03-01 施行）。没合并过的条为 `null`。
+- `verify_citation` 的 `verdict` 是四选一的枚举，`diverge_at` 给出引文与原文第几个
+  字符起不同（已忽略空白与全半角）。
+- `find_cases_by_article` 把结果分成 `cases_after_current_version` 与
+  `cases_before_current_version` 两组，两组之和等于 `total`。
+- `search_in_law` 的 `results` 里没命中的法律也会列出（`hit_count: 0`），
+  这样能区分「这部法搜过但没有」与「这部法没被搜」。
+
+工具定义质量用 [TDQS](https://tdqs.dev) 自测，当前 **A（4.7）**，
+`tool definition quality A 4.6 · coherence A 5.0`，`tdqs lint` 零 error／warning／note。
+复现：
+
+```bash
+npx mcp-tdqs lint  --command "node ./index.js"          # 确定性检查，不需要模型
+npx mcp-tdqs score --command "node ./index.js" --base-url <endpoint> --model <id>
+```
+
 ### `verify_citation` 的四种结论
 
 AI 写的法条引用最常见的错有两种：条号是编的，和引文被改了字。这个工具分别给出
