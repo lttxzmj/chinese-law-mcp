@@ -1,0 +1,25 @@
+# Smithery 配置：https://smithery.ai/docs/config#smitheryyaml
+#
+# 本服务器**无需任何密钥**，所以 configSchema 没有 required 项——
+# 唯一的可选项是把数据源指到自建镜像（私有部署或内网缓存用）。
+# 照 firecrawl-mcp-server 的 smithery.yaml 形状写，不自创字段。
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      lawMcpDataBase:
+        type: string
+        description: >-
+          可选：语料直读通道的基地址。留空用公共通道
+          （https://lawpulse-data-1256098921.cos.ap-beijing.myqcloud.com/corpus）。
+          自建镜像时填自己的地址，目录结构需与公共通道一致。
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['index.js'],
+      env: config.lawMcpDataBase ? { LAW_MCP_DATA_BASE: config.lawMcpDataBase } : {}
+    })
+  exampleConfig: {}

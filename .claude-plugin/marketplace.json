@@ -1,0 +1,32 @@
+{
+  "name": "chinese-law-marketplace",
+  "owner": {
+    "name": "LawPulse 法脉",
+    "url": "https://github.com/lttxzmj"
+  },
+  "plugins": [
+    {
+      "name": "chinese-law",
+      "source": {
+        "source": "git",
+        "url": "https://github.com/lttxzmj/chinese-law-mcp.git",
+        "ref": "master"
+      },
+      "description": "逐条查询中国现行法律、法律解释、司法解释与行政法规，核验 AI 给出的法条引用是否属实，检索最高人民法院指导性案例与公报案例。无需 API key，只读，无遥测。",
+      "version": "1.2.0",
+      "author": {
+        "name": "LawPulse 法脉"
+      },
+      "homepage": "https://github.com/lttxzmj/chinese-law-mcp",
+      "license": "MIT",
+      "keywords": [
+        "chinese-law",
+        "法律",
+        "法条",
+        "指导性案例",
+        "citation-verification",
+        "legal-ai"
+      ]
+    }
+  ]
+}

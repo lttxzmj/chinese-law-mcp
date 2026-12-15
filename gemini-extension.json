@@ -1,0 +1,12 @@
+{
+  "name": "chinese-law",
+  "description": "逐条查询中国现行法律、司法解释与行政法规，核验法条引用，检索指导性案例与公报案例",
+  "version": "1.2.0",
+  "settings": [],
+  "mcpServers": {
+    "chinese-law": {
+      "command": "npx",
+      "args": ["-y", "github:lttxzmj/chinese-law-mcp"]
+    }
+  }
+}
