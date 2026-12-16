@@ -162,22 +162,22 @@ npm run test:smoke   # 真实公共语料目录与民法典第 577 条冒烟，�
 ## 配置教程
 
 面向律师的图文配置步骤（含客户端选择、安全注意项与使用示例）：
-[让 AI 助手直接查到现行法条：给律师的 MCP 入门](https://lttxzmj.github.io/lawpulse-site/blog/mcp-connect-ai-to-law.html)。
-更多律师 AI 实务教程见 [律师 AI 实务手册](https://lttxzmj.github.io/lawpulse-site/blog/index.html)。
+[让 AI 助手直接查到现行法条：给律师的 MCP 入门](https://lawpulse.leisuremaking.cn/blog/mcp-connect-ai-to-law.html)。
+更多律师 AI 实务教程见 [律师 AI 实务手册](https://lawpulse.leisuremaking.cn/blog/index.html)。
 
 ## 数据与合规
 
 - 数据来自 [chinese-law-corpus](https://gitee.com/chengzi_h/chinese-law-corpus)（Gitee，CC0），经其对象存储直读通道只读拉取，进程内缓存；本服务器无遥测、无写操作。
 - 法律文本依《著作权法》第五条不受著作权保护；本项目为非官方整理，正式引用请以官方公布文本为准，工具输出自带此提示。
-- 每条结果附网页版链接（[法脉法律库](https://lttxzmj.github.io/lawpulse-site/)，57,000+ 页逐条可引用）。
+- 每条结果附网页版链接（[法脉法律库](https://lawpulse.leisuremaking.cn/)，57,000+ 页逐条可引用）。
 
 ## 关于
 
-由 [法脉 LawPulse](https://lttxzmj.github.io/lawpulse-site/) 维护——给中国执业律师的本地优先桌面研究工具（离线法律库 + 法条笔记 + 引用可核实的合同审查）。数据随法律季度更新。
+由 [法脉 LawPulse](https://lawpulse.leisuremaking.cn/) 维护——给中国执业律师的本地优先桌面研究工具（离线法律库 + 法条笔记 + 引用可核实的合同审查）。数据随法律季度更新。
 
 MIT License.
 
 ## 相关项目
 
 - [chinese-law-skills](https://github.com/lttxzmj/chinese-law-skills)：同一语料的 Agent 技能库（法条引用核验、合同审查清单、诉讼计算器等 13 个，Claude Code 一条命令安装，plugin 已捆带本 MCP）。
-- [法脉桌面端](https://lttxzmj.github.io/lawpulse-site/)：离线法律库 + 法条笔记 + AI 合同审查。
+- [法脉桌面端](https://lawpulse.leisuremaking.cn/)：离线法律库 + 法条笔记 + AI 合同审查。
